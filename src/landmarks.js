@@ -27,7 +27,9 @@ export function createLandmark(name,rings){
    const r1=length*.984,r2=length*.951,y1=16.8,y2=15.5;
    const vertices=[-width*.46,y1,-r1,width*.46,y1,-r1,width*.46,y2,-r2,-width*.46,y2,-r2];
    const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));gg.setIndex([0,2,1,0,3,2]);gg.computeVertexNormals();const window=mesh(gg,glass,group);window.material.side=THREE.DoubleSide;
-   for(let x=-width/2+1;x<width/2;x+=5.2){line([[x,19.55,-length*.83],[x,19.55,-length*.98],[x,18.2,-length*1.02],[x,15,-length*.94],[x,6,-length*.785]],frame,group,.055);}
+   for(let x=-width/2+1;x<width/2;x+=4.2){
+    line([[x,17.77,0],[x,19.57,-length*.83],[x,19.57,-length*.98],[x,18.2,-length*1.02],[x,15,-length*.94],[x,6,-length*.785]],frame,group,.085);
+   }
    for(const t of [.25,.5,.75]){const r=length*(.78+.155*t),y=6+9*t;line([[-width/2,y,-r-.08],[width/2,y,-r-.08]],frame,group,.035);}
    // 底层玻璃门及侧翼的三角玻璃。
    for(let x=-width*.44;x<=width*.44;x+=2.7)box(.12,3,.18,x,3,-length*.78-.15,frame,group);

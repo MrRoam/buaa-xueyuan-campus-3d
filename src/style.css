@@ -11,6 +11,7 @@ button:disabled{cursor:default;opacity:.45}
 #scene canvas{width:100%;height:100%;display:block}
 header{position:fixed;top:var(--edge);left:var(--edge);display:flex;align-items:center;gap:24px;pointer-events:none}
 .brand{display:flex;align-items:center;gap:12px}
+.xueyuan .brand{color:var(--ink);background:var(--paper);padding:4px 10px;border-radius:10px}
 .brand-mark{font-family:"STSong","SimSun",serif;font-size:28px;font-weight:700;letter-spacing:2px}
 .brand-name{font-size:13px}
 .campus-switch{display:flex;gap:3px;pointer-events:auto;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:8px}

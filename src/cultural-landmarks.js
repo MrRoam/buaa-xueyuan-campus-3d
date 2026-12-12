@@ -46,7 +46,16 @@ export function createCulturalLandmark(name,rings){
   for(let i=1;i<6;i++){const a=i*Math.PI/6;const a1=new THREE.Vector3(0,.6+stem,front+.22),b=new THREE.Vector3(Math.cos(a)*r,.6+stem+Math.sin(a)*r,front+.22),v=b.clone().sub(a1);const o=mesh(new THREE.CylinderGeometry(.10,.10,v.length(),5),bronze);o.position.copy(a1).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());}
   box(ew*.78,.85,1.4,0,4.3,front+.4,bronze);
   for(const y of [.5,5,22.8])box(w+.6,.3,1.1,0,y,front-.1,trim);
-  for(const side of [-1,1]){box(.65,21,.55,side*(ew/2+2),.5,front+.18,trim);for(let i=0;i<3;i++)box(2,4,.16,side*(ew/2+6+i*4),8,front+.1,glass);}
+  for(const side of [-1,1]){
+    box(.65,21,.55,side*(ew/2+2),.5,front+.18,trim);
+    for(let i=0;i<6;i++){
+      const x=side*(ew/2+4+i*2.96);
+      box(1.59,15.9,.18,x,4.44,front+.11,glass);
+      box(.09,15.9,.18,x,4.44,front+.22,bronze);
+      for(let k=1;k<6;k++)box(1.65,.12,.2,x,4.44+k*2.65,front+.25,bronze);
+      box(1.39,1.5,.22,x,1.23,front+.11,glass);
+    }
+  }
   for(let i=0;i<5;i++)box(ew+5,.16*(i+1),.7,0,0,front+3.5-i*.7,trim);
   description='依据官方入口特写重建高拱玻璃门厅、放射状窗框与铜色门楣。展厅侧后部和屋面仍为基础体量。';
   source='地图轮廓＋官方入口照片；楼高约 24 m、门厅比例为估算，非整栋精细复原';

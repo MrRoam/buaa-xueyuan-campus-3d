@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 .playwright-cli/
 output/playwright/
+models/*.blend[0-9]*

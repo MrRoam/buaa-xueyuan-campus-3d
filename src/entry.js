@@ -6,4 +6,7 @@ for(const [id,name]of [['xueyuan','学院路'],['shahe','沙河'],['hangzhou','�
 document.querySelector('header').append(nav);
 document.querySelector('#place').addEventListener('change',()=>document.querySelector('#browse-panel').hidePopover());
 document.querySelector('#about').addEventListener('click',()=>document.querySelector('#more-panel').hidePopover());
-if(key==='xueyuan')startXueyuan();else startCampus(key);
+if(key==='xueyuan')startXueyuan().catch(error=>{
+  console.error(error);
+  document.querySelector('#loading p').textContent='模型加载失败，请使用新版浏览器刷新重试。';
+});else startCampus(key);
