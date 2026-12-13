@@ -17,4 +17,9 @@ const preview=fs.readFileSync('src/styles.html','utf8')
   .replace('/*STYLE*/',()=>fs.readFileSync('src/studio.css','utf8'))
   .replace('/*APP*/',()=>studio.outputFiles[0].text.replace(/[ \t]+$/gm,'').replace(/<\/script/gi,'<\\/script'));
 for(const path of ['styles.html','dist/styles.html'])fs.writeFileSync(path,preview);
-console.log('已生成可离线打开的 index.html 和 styles.html');
+const atlas=await build({entryPoints:['src/pixel.js'],bundle:true,write:false,minify:true,format:'iife',target:['es2020'],loader:{'.geojson':'json'},legalComments:'inline'});
+const pixel=fs.readFileSync('src/pixel.html','utf8')
+  .replace('/*STYLE*/',()=>fs.readFileSync('src/pixel.css','utf8'))
+  .replace('/*APP*/',()=>atlas.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'));
+for(const path of ['pixel.html','dist/pixel.html'])fs.writeFileSync(path,pixel);
+console.log('已生成可离线打开的 index.html、styles.html 和 pixel.html');

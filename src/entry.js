@@ -6,8 +6,8 @@ for(const [id,name]of [['xueyuan','学院路'],['shahe','沙河'],['hangzhou','�
 document.querySelector('header').append(nav);
 if(key==='xueyuan'){
   const preview=document.createElement('button');
-  preview.textContent='画风预览';
-  preview.onclick=()=>location.assign('styles.html');
+  preview.textContent='像素北航 · 全校画风图鉴';
+  preview.onclick=()=>location.assign('pixel.html');
   document.querySelector('#about').before(preview);
 }
 document.querySelector('#place').addEventListener('change',()=>document.querySelector('#browse-panel').hidePopover());

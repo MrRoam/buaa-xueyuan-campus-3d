@@ -8,6 +8,12 @@
 - [沙河校区](https://mrroam.github.io/buaa-xueyuan-campus-3d/?campus=shahe)
 - [杭州国际校园](https://mrroam.github.io/buaa-xueyuan-campus-3d/?campus=hangzhou)
 
+## 像素北航
+
+[学院路全校地图](https://mrroam.github.io/buaa-xueyuan-campus-3d/pixel.html) 与 [六种全校画风](https://mrroam.github.io/buaa-xueyuan-campus-3d/pixel.html?gallery) 使用同一份学院路地图数据。从三维地图的“更多”进入，也可以单独打开 `pixel.html` 离线浏览。数字键 1 至 6 切换画风，方向键平移，加减号缩放，Home 回到全校。手机竖屏默认放大中部，点“全校”可查看完整范围。网址支持 `?style=2&place=新主楼` 和 `?all`。下载的全校图不包含浮动地名，图鉴导出同一区域的六款局部图。
+
+六款均为二维艺术地图。地物位置来自 `data/campus.geojson`。建筑高度、树木、人物与车辆为示意，屋顶图标、宝藏路线与芯片是美术创作。像素画参考了 [UW–Stout 的校园像素地图案例](https://www.uwstout.edu/pixel-vector-art-students-create-campus-map)、[Tiled 地形连接](https://doc.mapeditor.org/en/stable/manual/terrain/)与 [MDN 像素画缩放](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look)。地形按图层绘制，路面交叉口分遍拼接，楼体和树丛按投影深度排序。放大时关闭像素画插值，像素图案均在本地用代码绘制。
+
 ## 画风预览
 
 [校园画风实验室](https://mrroam.github.io/buaa-xueyuan-campus-3d/styles.html) 可从学院路的“更多”菜单打开。六款样景以新主楼为参照，简化窗格、调整比例并加入想象中的景观，用于选择美术方向。选定首选只影响本机预览页。按数字 1 至 6 切换画风，支持同步对比、六图总览和图片下载。可在网址后添加 `?style=2` 直接展示第 2 款。
@@ -24,7 +30,7 @@
 
 ## 本地构建
 
-需要 Node.js，首次运行 `npm ci`，随后运行 `npm run build`。产物为根目录和 `dist/` 下的自包含 `index.html` 和 `styles.html`。两个页面可独立离线打开，同时保留在同一目录即可互相跳转。无需后台、地图密钥或外部模型请求。GitHub Pages 从 `main` 分支根目录发布。
+需要 Node.js，首次运行 `npm ci`，随后运行 `npm run build`。产物为根目录和 `dist/` 下的自包含 `index.html`、`styles.html` 和 `pixel.html`。三个页面可独立离线打开，同时保留在同一目录即可互相跳转。无需后台、地图密钥或外部模型请求。GitHub Pages 从 `main` 分支根目录发布。
 
 日常构建直接压缩并嵌入 `models/main.glb`，无需安装 Blender。使用支持 WebGL 2 和 DecompressionStream 的现代浏览器打开。仅在更新模型或地图来源时执行以下步骤。
 
@@ -37,6 +43,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `src/entry.js` | 校区入口与可分享的查询参数 |
+| `src/atlas.js`、`src/pixel.js` | 六种全校地图的绘制、选择与交互 |
 | `src/app.js` | 学院路场景、选取及视角 |
 | `src/main-building.js` | 新主楼模型加载、材质和分座交互 |
 | `src/campus-details.js` | 普通建筑立面、入口、广场、道路及灯具 |

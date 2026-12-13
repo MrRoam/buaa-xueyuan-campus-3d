@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>像素北航 · 学院路校区</title><link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body>
+<canvas id="map" tabindex="0" aria-label="学院路全校地图，方向键平移，加减号缩放"></canvas>
+<header>
+ <div id="brand" class="panel">
+  <svg viewBox="0 0 18 16" width="42" shape-rendering="crispEdges" aria-hidden="true"><path fill="#263653" d="M1 15V5H0V3h7v1h1V0h6v3H9v1h2V3h7v2h-1v10h1v1H0v-1z"/><path fill="#ff6446" d="M9 1h4v1H9z"/><path fill="#ffd088" d="M2 5h4v10H2zm10 0h4v10h-4zM6 6h6v3H6z"/><path fill="#35769d" d="M3 6h2v2H3zm0 3h2v2H3zm0 3h2v2H3zm10-6h2v2h-2zm0 3h2v2h-2zm0 3h2v2h-2z"/><path fill="white" d="M7 10h4v5H7z"/></svg>
+  <div><h1>像素北航</h1><span>学院路校区</span></div>
+ </div>
+ <form class="panel" role="search"><input id="q" placeholder="搜索建筑或区域" aria-label="搜索建筑或区域" autocomplete="off"><button title="搜索" aria-label="搜索"><svg width="21" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2.7" d="M13 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Zm-1 4 6 6"/></svg></button>
+ <div id="matches" class="panel" hidden></div></form>
+ <button id="gallery" class="panel gold"><span>▦</span> 画风图鉴</button>
+ <a class="panel" href="index.html?campus=xueyuan">三维地图</a>
+</header>
+<div id="place" class="panel" hidden><strong></strong><button aria-label="取消选中">×</button></div>
+<button id="near" class="panel">新主楼近景</button>
+<div class="rail panel">
+ <button id="fit" title="全校" aria-label="全校"><svg width="21" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7M9 9h6v6H9z"/></svg></button>
+ <button id="plus" aria-label="拉近" title="拉近">+</button><button id="minus" aria-label="拉远" title="拉远">−</button>
+ <button id="labels" aria-label="显示地名" title="显示地名" aria-pressed="true">字</button>
+ <button id="save" title="下载全校地图" aria-label="下载全校地图">⇩</button>
+</div>
+<nav class="panel" aria-label="切换画风"><button id="prev" aria-label="上一款">◀</button><button id="current" aria-label="打开画风图鉴"></button><button id="next" aria-label="下一款">▶</button></nav>
+<footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span> · 位置参考，建筑示意</span></footer>
+<dialog aria-labelledby="heading">
+ <div class="top"><h2 id="heading">学院路 · 画风图鉴</h2><button id="all">下载六图</button><button id="close" aria-label="关闭">×</button></div>
+ <div id="grid"></div>
+ <div class="bottom"><a href="styles.html">查看新主楼的 6 款三维画风 ↗</a><button class="gold" id="favorite">☆ 设为首选</button></div>
+</dialog>
+
+<script>/*APP*/</script></body></html>

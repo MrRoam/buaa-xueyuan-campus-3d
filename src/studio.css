@@ -76,7 +76,7 @@ kbd{border:1px solid var(--border);padding:1px 4px;border-radius:4px;background:
  header button,header a{padding:0 9px;font-size:13px;gap:4px;height:35px}.location{display:none}
  main{display:block;height:auto}#stage{height:clamp(324px,43dvh,530px)}
  aside{padding:16px;overflow:visible}.title{margin-bottom:12px}h2{font-size:18px}small{display:none}
- .title:after{content:"学院路 · 新主楼";font-size:12px;color:var(--muted)}
+ .title a{font-size:13px}
  #options{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.option canvas{height:clamp(67px,18vw,124px)}
  .option span{font-size:13px;gap:4px;height:30px}.option b{font-size:10px}
  .detail{padding-top:12px;margin:15px 0}.detail p{margin-top:3px}
