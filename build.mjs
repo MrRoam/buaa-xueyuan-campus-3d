@@ -12,4 +12,9 @@ const html=fs.readFileSync('src/index.html','utf8').replace('/*STYLE*/',()=>fs.r
 fs.writeFileSync('index.html',html);
 fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',html);
 fs.copyFileSync('node_modules/three/LICENSE','THREE-LICENSE.txt');
-console.log('已生成可离线打开的 index.html');
+const studio=await build({entryPoints:['src/studio.js'],bundle:true,write:false,minify:true,format:'iife',target:['es2020'],legalComments:'inline'});
+const preview=fs.readFileSync('src/styles.html','utf8')
+  .replace('/*STYLE*/',()=>fs.readFileSync('src/studio.css','utf8'))
+  .replace('/*APP*/',()=>studio.outputFiles[0].text.replace(/[ \t]+$/gm,'').replace(/<\/script/gi,'<\\/script'));
+for(const path of ['styles.html','dist/styles.html'])fs.writeFileSync(path,preview);
+console.log('已生成可离线打开的 index.html 和 styles.html');

@@ -1,0 +1,112 @@
+*{box-sizing:border-box}
+:root{--blue:#315cf3;--navy:#172640;--muted:#586882;--border:#dfe5ef;--soft:#edf3ff;--bar:70px}
+body{margin:0;color:var(--navy);font:14px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header,header a,button,.location,.hint,.views,.title,.tools,.option span,.detail h3{display:flex;align-items:center}
+header{height:var(--bar);padding:0 30px;gap:12px;border-bottom:1px solid var(--border)}
+.logo{width:34px;height:38px}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:.03em}
+h2{font-size:20px}
+h3{font-size:19px;gap:10px}
+.location{border-left:1px solid var(--border);margin-left:10px;padding-left:22px;color:var(--muted);gap:6px}
+a,button,select{color:inherit;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;background:transparent;border:0;padding:0;gap:8px;justify-content:center;transition:background .15s,color .15s,border-color .15s}
+button:hover,header a:hover{background:var(--soft);color:var(--blue)}
+button:focus-visible,a:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #ed9324;outline-offset:-3px}
+i{display:inline-flex;flex:none}
+i svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header button,header a{padding:0 16px;height:39px;border-radius:10px}
+header a{color:var(--muted)}
+#gallery{margin-left:auto;color:var(--muted)}
+#compare{border:1px solid #cbd5e5}
+#compare[aria-pressed=true],.views button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,421px);height:calc(100dvh - var(--bar))}
+#stage{position:relative;min-height:0;overflow:hidden;background:#90d5ff;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+.tools,.views,.zoom,.hint,#status,#split select{position:absolute;background:#fffffff2;box-shadow:0 4px 16px #122e6020;border-radius:14px;padding:5px}
+.tools{top:22px;right:22px;gap:2px}
+.hint{top:22px;left:22px;gap:8px;color:#25436a;background:#ffffffc9;padding:10px 14px;font-size:13px;border-radius:11px;pointer-events:none}
+.zoom{right:22px;bottom:26px}
+#stage button{min-height:38px;min-width:38px;border-radius:10px}
+.views{left:50%;transform:translateX(-50%);bottom:26px;gap:3px}
+#stage .views button{padding:0 15px;min-height:42px;white-space:nowrap}
+#reset{margin-left:6px;padding:0 9px;color:#51607c;position:relative}
+#reset:before{content:"";position:absolute;left:-5px;height:19px;width:1px;background:var(--border)}
+#status{left:50%;top:16%;transform:translateX(-50%);padding:10px 16px;text-align:center;width:max-content;max-width:90%}
+#split div{position:absolute;inset:0 auto 0 50%;width:2px;background:#fff9;pointer-events:none}
+#split select{left:25%;top:85px;transform:translateX(-50%);padding:8px 10px;border-radius:10px}
+#split #right{left:75%}
+.stacked .hint{display:none}
+.stacked #split div{inset:50% 0 auto;width:100%;height:2px}
+.stacked #split select,.stacked #split #right{top:12px;left:10px;transform:none}
+.stacked #split #right{top:calc(50% + 7px)}
+.stacked .zoom{bottom:50%;transform:translateY(50%)}
+aside{overflow-y:auto;padding:clamp(18px,3dvh,32px) clamp(20px,2vw,32px) 14px;display:flex;flex-direction:column}
+aside>*{flex-shrink:0}
+.title{justify-content:space-between;margin-bottom:clamp(12px,2vh,22px)}
+small,.note{font-size:12px;color:var(--muted)}
+kbd{border:1px solid var(--border);padding:1px 4px;border-radius:4px;background:#fafbfe;font:13px sans-serif}
+#options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.65dvh,18px) 14px}
+.option{position:relative;flex-direction:column;gap:0;overflow:hidden;border:1px solid var(--border);border-radius:13px}
+.option canvas{display:block;width:100%;height:clamp(74px,12dvh,136px);object-fit:cover}
+.option span{height:36px;gap:7px}
+.option b{font:600 12px "Segoe UI",sans-serif;color:#697993;font-variant-numeric:tabular-nums}
+.option[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue);background:var(--soft);color:var(--blue)}
+.option[aria-pressed=true] b{color:inherit}
+.option i{display:none;position:absolute;right:7px;top:7px;padding:3px;color:white;background:var(--blue);border-radius:50%;border:2px solid #fff}
+.option .saved{top:7px;left:7px;right:auto;background:white;color:#e18c00}
+.saved svg,#choose[aria-pressed=true] svg{fill:currentColor}
+.option[aria-pressed=true] i:first-of-type,.option.favorite .saved{display:inline-flex}
+.option i svg{width:14px;height:14px;stroke-width:3}
+.detail{border-top:1px solid var(--border);margin:clamp(14px,2.7dvh,30px) 0 16px;padding-top:clamp(12px,2.3dvh,23px)}
+.detail p{margin-top:5px;color:var(--muted);line-height:1.7;font-size:13px}
+#choose{margin-top:auto;min-height:46px;background:var(--blue);color:white;border-radius:11px;font-size:15px}
+#choose:hover{background:#1b45ce}
+#choose[aria-pressed=true]{background:var(--soft);color:var(--blue)}
+.note{text-align:center;margin-top:9px}
+#stage.expanded{position:fixed;inset:0;z-index:3}
+@media(min-width:801px) and (max-height:790px){
+ :root{--bar:58px}aside{padding:14px 20px 8px}.title{margin-bottom:10px}#options{gap:10px 12px}
+ .option canvas{height:clamp(62px,calc(33dvh - 145px),105px)}.option span{height:31px}
+ .detail{padding-top:10px;margin:13px 0}.detail p{margin-top:3px}.note{margin-top:5px}#choose{min-height:41px}
+}
+@media(max-width:1020px){.zoom{bottom:90px}.location{font-size:13px;padding-left:12px}}
+@media(max-width:800px){
+ :root{--bar:56px}header{gap:7px;padding:0 12px}.logo{width:26px}h1{font-size:16px}
+ header button,header a{padding:0 9px;font-size:13px;gap:4px;height:35px}.location{display:none}
+ main{display:block;height:auto}#stage{height:clamp(324px,43dvh,530px)}
+ aside{padding:16px;overflow:visible}.title{margin-bottom:12px}h2{font-size:18px}small{display:none}
+ .title:after{content:"学院路 · 新主楼";font-size:12px;color:var(--muted)}
+ #options{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.option canvas{height:clamp(67px,18vw,124px)}
+ .option span{font-size:13px;gap:4px;height:30px}.option b{font-size:10px}
+ .detail{padding-top:12px;margin:15px 0}.detail p{margin-top:3px}
+ .views{bottom:12px;padding:4px;gap:1px}#stage .views button{padding:0 11px;gap:5px;min-height:34px;font-size:13px}
+ .tools{top:10px;right:10px;padding:2px}.hint{left:10px;top:10px;font-size:11px;padding:8px;gap:4px}
+ .hint span{display:none}.hint:after{content:"拖动旋转 · 双指缩放"}
+ .zoom{right:10px;bottom:64px;padding:2px}#stage button{min-height:34px;min-width:32px}
+ #split select{font-size:12px;top:54px;padding:4px}
+}
+@media(max-width:619px){#stage.stacked{height:max(550px,70dvh)}#stage.expanded{height:100dvh}}
+@media(max-width:460px){header a{font-size:0;gap:0}.option{border-radius:9px}.option i{right:4px;top:4px;padding:1px}.option .saved{left:4px;top:4px}}
+@media(max-width:355px){.option span{font-size:12px}.option b{display:none}#stage .views button{padding:0 7px}aside{padding:12px}}
+@media(max-height:480px) and (max-width:940px){main{display:block;height:auto}#stage{height:calc(100dvh - var(--bar));min-height:280px}aside{overflow:visible}#options{grid-template-columns:repeat(3,1fr)}.zoom{bottom:60px}.views{bottom:10px}#split select{top:64px}}
+dialog{padding:22px;border:0;border-radius:20px;color:inherit;width:min(96vw,156vh,1680px);max-width:none;max-height:94dvh}
+dialog::backdrop{background:#0c213dc2}
+#sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#sheet button{display:block;overflow:hidden;border-radius:13px;background:#f3f6fc}
+#sheet button:hover{box-shadow:0 0 0 3px var(--blue)}
+#sheet canvas{display:block;width:100%}
+#sheet span{display:block;line-height:38px}
+#save-all,#close{min-height:38px;border-radius:8px;padding:0 10px}
+#save-all{margin-left:auto;color:var(--blue)}
+@media(max-width:800px){
+ #gallery span,dialog .title:after{display:none}
+ dialog{padding:12px;width:96vw}#sheet{grid-template-columns:repeat(2,1fr);gap:10px}
+ #sheet-title{font-size:15px}#save-all{font-size:12px}
+}
+@media(max-width:370px){
+ header{padding:0 8px;gap:4px;white-space:nowrap}
+ header h1{font-size:14px;letter-spacing:0}
+ #gallery,header button,header a{padding:0 5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none}}

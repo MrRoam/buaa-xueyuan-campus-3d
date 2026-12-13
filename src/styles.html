@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>校园画风实验室 · 北航新主楼</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <svg class="logo" viewBox="0 0 40 42" aria-hidden="true">
+  <path fill="#426af9" d="m20 1 18 10-18 10L2 11z"/><path fill="#2144c8" d="M2 13l17 10v18L2 31z"/><path fill="#6996ff" d="m21 23 17-10v18L21 41z"/>
+  <path fill="white" d="m10 11 10-5 10 5-10 5zM6 20l4 2.3v5L6 25zm7 4 3 1.8v5L13 29zm11 2 4-2.4v5L24 31zm7-4 4-2.4v5L31 27z"/>
+ </svg>
+ <h1>校园画风实验室</h1>
+ <div class="location"><i data-icon="pin"></i>学院路 · 新主楼</div>
+ <button id="gallery" title="六图总览" aria-label="六图总览"><i data-icon="grid"></i><span>六图总览</span></button>
+ <button id="compare" aria-pressed="false"><i data-icon="compare"></i><span>对比画风</span></button>
+ <a href="index.html?campus=xueyuan&amp;view=main"><i data-icon="map"></i>返回地图</a>
+</header>
+<main>
+ <section id="stage" aria-label="新主楼三维样景">
+  <canvas id="scene" tabindex="0" aria-label="拖动旋转，滚轮缩放。方向键切换画风"></canvas>
+  <div class="tools">
+   <button id="download" title="下载预览图" aria-label="下载预览图"><i data-icon="download"></i></button>
+   <button id="expand" title="放大预览" aria-label="放大预览" aria-pressed="false"><i data-icon="expand"></i></button>
+  </div>
+  <div class="hint"><i data-icon="orbit"></i><span>拖动旋转 · 滚轮缩放</span></div>
+  <div id="split" hidden><div></div><select id="left" aria-label="左边画风"></select><select id="right" aria-label="右边画风"></select></div>
+  <div class="views" role="group" aria-label="预览视角">
+   <button data-view="0" aria-pressed="true"><i data-icon="cube"></i>全景</button>
+   <button data-view="1" aria-pressed="false"><i data-icon="gate"></i>正面</button>
+   <button data-view="2" aria-pressed="false"><i data-icon="court"></i>庭院</button>
+   <button id="reset" title="重置视角" aria-label="重置视角"><i data-icon="reset"></i></button>
+  </div>
+  <div class="zoom">
+   <button id="plus" aria-label="拉近" title="拉近"><i data-icon="plus"></i></button>
+   <button id="minus" aria-label="拉远" title="拉远"><i data-icon="minus"></i></button>
+  </div>
+  <div id="status" role="status">正在搭建新主楼…</div>
+ </section>
+ <aside>
+  <div class="title"><h2>选择画风</h2><small>按 <kbd>←</kbd> <kbd>→</kbd> 切换</small></div>
+  <div id="options" role="group" aria-label="画风列表"></div>
+  <div class="detail" aria-live="polite"><h3></h3><p></p></div>
+  <button id="choose"><i data-icon="star"></i><span>设为我的首选</span></button>
+  <div class="note">仅在本机保存，不改变原地图</div>
+ </aside>
+</main>
+<dialog aria-labelledby="sheet-title">
+ <div class="title">
+  <h2 id="sheet-title">新主楼 · 六图总览</h2>
+  <button id="save-all" aria-label="下载六图总览"><i data-icon="download"></i>下载总览</button>
+  <button id="close" aria-label="关闭总览"><i data-icon="close"></i></button>
+ </div>
+ <div id="sheet"></div>
+</dialog>
+<script>/*APP*/</script>
+</body></html>

@@ -8,6 +8,10 @@
 - [沙河校区](https://mrroam.github.io/buaa-xueyuan-campus-3d/?campus=shahe)
 - [杭州国际校园](https://mrroam.github.io/buaa-xueyuan-campus-3d/?campus=hangzhou)
 
+## 画风预览
+
+[校园画风实验室](https://mrroam.github.io/buaa-xueyuan-campus-3d/styles.html) 可从学院路的“更多”菜单打开。六款样景以新主楼为参照，简化窗格、调整比例并加入想象中的景观，用于选择美术方向。选定首选只影响本机预览页。按数字 1 至 6 切换画风，支持同步对比、六图总览和图片下载。可在网址后添加 `?style=2` 直接展示第 2 款。
+
 ## 使用
 
 直接打开根目录 `index.html` 即可离线使用，或通过页面顶部切换校区。搜索建筑名称或点击“浏览”选择区域与建筑；点选建筑后可展开详情。底部提供全景、环游和俯视，“更多”中可切换光照、显示地名、保存截图、查看模型说明及下载 GeoJSON。杭州可通过底部按钮隐藏飞翔屋顶，查看 C1—C9 内部组团。
@@ -20,7 +24,7 @@
 
 ## 本地构建
 
-需要 Node.js，首次运行 `npm ci`，随后运行 `npm run build`。产物为根目录和 `dist/` 下的自包含 `index.html`，无需后台、地图密钥或外部模型请求。GitHub Pages 从 `main` 分支根目录发布。
+需要 Node.js，首次运行 `npm ci`，随后运行 `npm run build`。产物为根目录和 `dist/` 下的自包含 `index.html` 和 `styles.html`。两个页面可独立离线打开，同时保留在同一目录即可互相跳转。无需后台、地图密钥或外部模型请求。GitHub Pages 从 `main` 分支根目录发布。
 
 日常构建直接压缩并嵌入 `models/main.glb`，无需安装 Blender。使用支持 WebGL 2 和 DecompressionStream 的现代浏览器打开。仅在更新模型或地图来源时执行以下步骤。
 
